@@ -32,10 +32,12 @@ export class App {
     departmentID: number | null;
     empId: number | null;
     empName: string;
+    salary: number | null;
   } = {
     departmentID: null,
     empId: null,
     empName: '',
+    salary: null,
   };
   employees: EmployeeDetails[] | null = null;
   isLoadingEmployees = false;
@@ -108,9 +110,7 @@ export class App {
   checkSession(): void {
     this.authService.getSession().subscribe({
       next: (session) => {
-        this.authStatus = session.authenticated
-          ? 'authenticated'
-          : 'unauthenticated';
+        this.authStatus = session.authenticated ? 'authenticated' : 'unauthenticated';
         this.username = session.username ?? '';
         if (session.authenticated) {
           this.router.navigateByUrl('/home');
@@ -262,11 +262,12 @@ export class App {
         ...this.employeeDetails,
         departmentID: this.employeeDetails.departmentID,
         empId: this.employeeDetails.empId,
+        salary: this.employeeDetails.salary,
       })
       .subscribe({
         next: () => {
           this.employeeSuccessMessage = 'Employee added successfully.';
-          this.employeeDetails = { departmentID: null, empId: null, empName: '' };
+          this.employeeDetails = { departmentID: null, empId: null, empName: '', salary: null };
           form.resetForm(this.employeeDetails);
           this.isSubmittingEmployee = false;
           this.loadEmployees(true);
@@ -309,7 +310,10 @@ export class App {
 
         this.employeeServiceUnavailable =
           error instanceof HttpErrorResponse &&
-          (error.status === 0 || error.status === 502 || error.status === 503 || error.status === 504);
+          (error.status === 0 ||
+            error.status === 502 ||
+            error.status === 503 ||
+            error.status === 504);
         this.employeesErrorMessage = this.employeeServiceUnavailable
           ? 'The employee service is unavailable. Make sure the backend is running at http://localhost:8086, then try again.'
           : error instanceof HttpErrorResponse
@@ -375,8 +379,7 @@ export class App {
 
     this.employeeService.deleteEmployee(employee.empId).subscribe({
       next: () => {
-        this.employees =
-          this.employees?.filter((item) => item.empId !== employee.empId) ?? [];
+        this.employees = this.employees?.filter((item) => item.empId !== employee.empId) ?? [];
         if (this.editingEmployeeId === employee.empId) {
           this.editingEmployeeId = null;
           this.employeeEditDetails = null;

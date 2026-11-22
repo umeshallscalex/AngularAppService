@@ -6,6 +6,7 @@ export interface EmployeeDetails {
   departmentID: number;
   empId: number;
   empName: string;
+  salary: number | null;
 }
 
 export interface EmployeeSearchResult {
@@ -20,7 +21,12 @@ export interface EmployeeSearchResult {
 export class EmployeeService {
   constructor(private readonly http: HttpClient) {}
 
-  addEmployee(details: EmployeeDetails): Observable<unknown> {
+  addEmployee(details: {
+    departmentID: number;
+    empId: number;
+    empName: string;
+    salary: number | null;
+  }): Observable<unknown> {
     return this.http.post<unknown>('/EmployeeService/addEmpDetails', details);
   }
 

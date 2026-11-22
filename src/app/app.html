@@ -87,9 +87,9 @@
 
     <section class="home-hero" aria-labelledby="page-title">
       <div class="hero-copy">
-        <p class="eyebrow">BEC COLLEGE MANAGEMENT SYSTEM</p>
-        <h1 id="page-title">Manage records</h1>
-        <p class="intro">A brighter, simpler way to manage all college records.</p>
+        <p class="eyebrow">BAPUJI COLLEGE MANAGEMENT SYSTEM</p>
+        <h2 id="page-title">Manage records</h2>
+        <h2>A brighter, simpler way to manage all college records.</h2>
       </div>
     </section>
 
@@ -163,7 +163,16 @@
           required
           [(ngModel)]="employeeDetails.empName"
         />
-
+        <label for="salary">Employee Salary</label>
+        <input
+          id="salary"
+          name="salary"
+          type="number"
+          min="0"
+          step="0.01"
+          required
+          [(ngModel)]="employeeDetails.salary"
+        />
         @if (employeeErrorMessage) {
           <p class="message error" role="alert">{{ employeeErrorMessage }}</p>
         }
@@ -223,6 +232,7 @@
                     <th scope="col">Employee ID</th>
                     <th scope="col">Employee name</th>
                     <th scope="col">Department ID</th>
+                    <th scope="col">Salary</th>
                     <th scope="col">Actions</th>
                   </tr>
                 </thead>
@@ -252,6 +262,17 @@
                             [(ngModel)]="employeeEditDetails.departmentID"
                           />
                         </td>
+                      <td data-label="Salary">
+                        <input
+                          class="inline-edit"
+                          [id]="'employee-salary-edit-' + employee.salary"
+                          [name]="'employeeSalary-' + employee.salary"
+                          type="number"
+                          min="1"
+                          required
+                          [(ngModel)]="employeeEditDetails.salary"
+                        />
+                      </td>
                         <td data-label="Actions" class="row-actions">
                           <button
                             type="button"
@@ -281,7 +302,8 @@
                       } @else {
                         <td data-label="Employee name">{{ employee.empName }}</td>
                         <td data-label="Department ID">{{ employee.departmentID }}</td>
-                        <td data-label="Actions" class="row-actions">
+                        <td data-label="Salary">{{ employee.salary }}</td>
+                      <td data-label="Actions" class="row-actions">
                           <button
                             type="button"
                             class="row-button"
