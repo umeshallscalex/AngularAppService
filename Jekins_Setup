@@ -13,6 +13,7 @@ Freestyle Job (Quick Local Test)
 1. Create the job. Click New Item, select Freestyle project, and click OK.
 2. Configure Source Code. Under Source Code Management, select Git and enter your repository URL. (If testing a local folder without Git, click Advanced under General, check Use custom workspace, and point it to your local Angular project folder).
 3. Enable Node. Under Environment, check Provide Node & npm bin/ folder to PATH and select the Node20 installation you created.
+
 4. Add Build Steps. Under Build Steps, select Execute shell (Linux/macOS) or Execute Windows batch command (Windows) and add:bash
 npm install
 npm run build
@@ -22,6 +23,16 @@ set BUILD_ID=dontKillMe
 call npm install
 call npm run build
 start /B npx.cmd -y http-server dist\my-angular-app\browser -p 4200
+
+to connect back server with port 8080 connection u can do modify above content as 
+
+set BUILD_ID=dontKillMe
+for /f "tokens=5" %%a in ('netstat -aon ^| findstr :4200 ^| findstr LISTENING') do taskkill /F /PID %%a
+
+call npm install
+call npm run build
+start /B npx.cmd -y http-server dist\my-angular-app\browser -p 4200 --proxy http://localhost:8080
+
 5. Save and build. Click Save and trigger Build Now.
 
 3. Verify and Serve the Output
