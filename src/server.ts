@@ -13,7 +13,7 @@ const browserDistFolder = join(import.meta.dirname, '../browser');
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
-const backendUrl = process.env['BACKEND_URL'] || 'http://host.docker.internal:8086';
+const backendUrl = process.env['BACKEND_URL'] || 'http://host.docker.internal:8080';
 
 app.use(
   '/EmployeeService',

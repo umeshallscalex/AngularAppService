@@ -315,7 +315,7 @@ export class App {
             error.status === 503 ||
             error.status === 504);
         this.employeesErrorMessage = this.employeeServiceUnavailable
-          ? 'The employee service is unavailable. Make sure the backend is running at http://localhost:8086, then try again.'
+          ? 'The employee service is unavailable. Make sure the backend is running at http://localhost:8080, then try again.'
           : error instanceof HttpErrorResponse
             ? `Could not load employees (HTTP ${error.status}). Please try again.`
             : 'Could not load employees. Please try again.';

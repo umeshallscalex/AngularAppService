@@ -153,7 +153,7 @@ describe('App', () => {
 
     const element = fixture.nativeElement as HTMLElement;
     expect(element.querySelector('[role="alert"]')?.textContent).toContain(
-      'Make sure the backend is running at http://localhost:8086',
+      'Make sure the backend is running at http://localhost:8080',
     );
     expect(
       element.querySelector<HTMLButtonElement>('.retry-button')?.textContent,
