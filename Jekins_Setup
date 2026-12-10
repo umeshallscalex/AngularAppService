@@ -1,0 +1,30 @@
+
+1. Install and Configure NodeJS in Jenkins
+
+Jenkins needs Node.js and npm to install dependencies and compile your Angular project.
+1. Install the plugin. Open Jenkins (http://localhost:8080) and go to Manage Jenkins > Plugins > Available plugins. Search for NodeJS and install it.
+2. Add a Node installation. Go to Manage Jenkins > Tools and scroll down to the NodeJS installations section.
+3. Configure details. Click Add NodeJS, enter a name (e.g., Node20), check Install automatically, and select the Node.js version that matches your Angular version. Click Save.
+
+2. Set Up the Jenkins Job
+
+Freestyle Job (Quick Local Test)
+
+1. Create the job. Click New Item, select Freestyle project, and click OK.
+2. Configure Source Code. Under Source Code Management, select Git and enter your repository URL. (If testing a local folder without Git, click Advanced under General, check Use custom workspace, and point it to your local Angular project folder).
+3. Enable Node. Under Environment, check Provide Node & npm bin/ folder to PATH and select the Node20 installation you created.
+4. Add Build Steps. Under Build Steps, select Execute shell (Linux/macOS) or Execute Windows batch command (Windows) and add:bash
+npm install
+npm run build
+
+add below script to build the Angular project. This will install dependencies and build the project.
+set BUILD_ID=dontKillMe
+call npm install
+call npm run build
+start /B npx.cmd -y http-server dist\my-angular-app\browser -p 4200
+5. Save and build. Click Save and trigger Build Now.
+
+3. Verify and Serve the Output
+
+1. Check the build output. After the build completes, check the console output for any errors and ensure that the build was successful.
+2. Serve the output. You can serve the built Angular application using a simple HTTP server.
